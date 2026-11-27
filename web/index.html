@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parchi · Same medicine, Jan Aushadhi price</title>
+<meta name="description" content="Snap a prescription or chemist bill. Parchi finds the Jan Aushadhi generic, shows what you save, reads the dose out in your language and points you to the nearest Kendra.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b3d2e'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffb547' font-family='serif'>प</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">प</span>
+    <div><b>Parchi</b><small>पर्ची</small></div>
+  </div>
+  <nav>
+    <a href="#how">How it works</a>
+    <label class="lang">
+      <svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2m3.5 0c-1 4-4 7-7.5 8.5M7 9c1.5 2 3.5 3.5 6 4.5M13 21l4-9 4 9m-6.8-3h5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option>
+        <option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="mr">मराठी</option>
+        <option value="bn">বাংলা</option><option value="gu">ગુજરાતી</option><option value="ml">മലയാളം</option><option value="pa">ਪੰਜਾਬੀ</option>
+      </select>
+    </label>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="pitch">
+      <p class="eyebrow">Medicines are the biggest out-of-pocket health cost in India</p>
+      <h1>Same medicine.<br><em>Jan Aushadhi</em> price.</h1>
+      <p class="sub">Snap your prescription, chemist bill or strip. Parchi reads it, finds the government generic with the same salt and strength, shows what you save, reads the dose out in your language and finds the nearest Kendra.</p>
+      <ul class="facts">
+        <li><b id="f-cat">2,097</b><span>generics priced</span></li>
+        <li><b>21,800+</b><span>Kendras mapped</span></li>
+        <li><b>10</b><span>Indian languages</span></li>
+      </ul>
+    </div>
+
+    <div class="card input" id="inputCard">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="photo" role="tab">Photo</button>
+        <button class="tab" data-tab="type" role="tab">Type it</button>
+      </div>
+      <div class="pane on" data-pane="photo">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" capture="environment" hidden>
+          <svg viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="26" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 12l3-5h8l3 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <b>Snap or drop your parchi</b>
+          <span>Prescription, chemist bill or strip. Handwriting works.</span>
+        </label>
+        <p class="or">or try a sample</p>
+        <div class="samples">
+          <button class="sample" data-src="samples/prescription.jpg"><img src="samples/prescription.jpg" alt=""><span>Handwritten Rx</span></button>
+          <button class="sample" data-src="samples/bill.jpg"><img src="samples/bill.jpg" alt=""><span>Chemist bill</span></button>
+          <button class="sample" data-src="samples/strip.jpg"><img src="samples/strip.jpg" alt=""><span>Medicine strip</span></button>
+        </div>
+      </div>
+      <div class="pane" data-pane="type">
+        <textarea id="typed" rows="5" placeholder="One per line, the way it is written.&#10;Dolo 650 1-0-1 x 5 days&#10;Pan D before food&#10;Telma 40 0-0-1"></textarea>
+        <button class="btn primary" id="goTyped">Find generics</button>
+      </div>
+      <p class="privacy"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> Photos are read in memory and never stored. Names and phone numbers are dropped.</p>
+    </div>
+  </section>
+
+  <section class="pipeline hidden" id="pipeline" aria-live="polite">
+    <div class="preview"><img id="previewImg" alt="Your upload"></div>
+    <ol class="steps">
+      <li data-step="ocr"><i></i><div><b>Reading the paper</b><span>Amazon Textract</span></div><em></em></li>
+      <li data-step="ner"><i></i><div><b>Finding medicines, dose and duration</b><span>Amazon Comprehend Medical</span></div><em></em></li>
+      <li data-step="match"><i></i><div><b>Matching salt and strength</b><span>2,097 Jan Aushadhi generics</span></div><em></em></li>
+      <li data-step="lang"><i></i><div><b>Writing it in your language</b><span>Amazon Translate</span></div><em></em></li>
+    </ol>
+  </section>
+
+  <section class="results hidden" id="results">
+    <div class="save card" id="saveCard"></div>
+    <div class="listen card" id="listenCard">
+      <div class="lhead">
+        <button class="play" id="play" aria-label="Listen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+        <div><b>Hear it</b><span id="voiceNote">Amazon Polly, Kajal voice</span></div>
+        <button class="btn ghost small" id="share">Share</button>
+      </div>
+      <p id="summary" class="summary"></p>
+      <audio id="audio" hidden></audio>
+    </div>
+    <div id="items" class="items"></div>
+    <details class="ocr card" id="ocrBox"><summary>What Textract read</summary><pre id="ocrText"></pre></details>
+
+    <div class="kendra card" id="kendraCard">
+      <div class="khead">
+        <div><b>Nearest Jan Aushadhi Kendra</b><span>Same printed MRP at every Kendra in India</span></div>
+        <div class="kfind">
+          <input id="pin" inputmode="numeric" maxlength="6" placeholder="Pincode">
+          <button class="btn" id="pinGo">Find</button>
+          <button class="btn ghost" id="locGo" title="Use my location"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+      </div>
+      <ul id="kendras" class="klist"></ul>
+    </div>
+    <p class="again"><button class="btn ghost" id="again">Scan another</button></p>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <div class="flow">
+      <div><b>1</b><h3>Read</h3><p>Amazon Textract reads print and handwriting. Rows are stitched back so bill columns stay together.</p></div>
+      <div><b>2</b><h3>Understand</h3><p>Amazon Comprehend Medical tags each medicine with strength, dose, frequency and duration. A curated table maps Indian brands like Dolo or Pan D to salts.</p></div>
+      <div><b>3</b><h3>Match</h3><p>A deterministic matcher compares salts, strengths and form against the PMBJP price list. Different strength or a combo never counts as exact.</p></div>
+      <div><b>4</b><h3>Explain</h3><p>Amazon Translate writes the schedule in 10 languages. Amazon Polly reads it aloud in Hindi or English.</p></div>
+      <div><b>5</b><h3>Find</h3><p>DynamoDB holds 21,800+ Kendras by geohash, so the nearest store comes back in one query.</p></div>
+    </div>
+    <p class="stack">Lambda (arm64) · API Gateway · DynamoDB · Amplify Hosting · Textract · Comprehend Medical · Translate · Polly · CloudWatch · AWS SAM</p>
+  </section>
+</main>
+
+<footer>
+  <p>Prices from the PMBJP product list, Nov 2026. Parchi is a price and information tool, not medical advice. Check with your doctor or pharmacist before switching.</p>
+  <p><a href="https://github.com/amantebriwal4321/parchi">Source on GitHub</a> · MIT · Team Tebriwal Labs</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Parchi. Snap a prescription or chemist bill, get the Jan Aushadhi generic,
+  the saving, the dose schedule in your language, and the nearest Kendra.
+  Textract + Comprehend Medical + Translate + Polly on Lambda, API Gateway
+  and DynamoDB. The web app is hosted on AWS Amplify.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    Timeout: 29
+    MemorySize: 1024
+
+Resources:
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: parchi-api
+      CodeUri: backend/
+      Handler: app.handler
+      Description: Parchi API (OCR, entity extraction, generic match, voice, Kendra lookup)
+      Environment:
+        Variables:
+          KENDRAS_TABLE: !Ref KendrasTable
+          SCANS_TABLE: !Ref ScansTable
+          COMPREHEND_MEDICAL_REGION: us-east-1
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref KendrasTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ScansTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - textract:DetectDocumentText
+                - comprehendmedical:DetectEntitiesV2
+                - translate:TranslateText
+                - polly:SynthesizeSpeech
+              Resource: "*"
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /api/{proxy+}
+            Method: ANY
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Name: parchi-http
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type]
+        MaxAge: 3600
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  KendrasTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: gh, AttributeType: S }
+        - { AttributeName: code, AttributeType: S }
+        - { AttributeName: pin, AttributeType: S }
+      KeySchema:
+        - { AttributeName: gh, KeyType: HASH }
+        - { AttributeName: code, KeyType: RANGE }
+      GlobalSecondaryIndexes:
+        - IndexName: pin
+          KeySchema:
+            - { AttributeName: pin, KeyType: HASH }
+          Projection: { ProjectionType: ALL }
+
+  ScansTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: id, AttributeType: S }
+      KeySchema:
+        - { AttributeName: id, KeyType: HASH }
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+
+Outputs:
+  ApiUrl:
+    Description: HTTP API base URL (the app calls ApiUrl/api/...)
+    Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  KendrasTableName:
+    Value: !Ref KendrasTable
+  ScansTableName:
+    Value: !Ref ScansTable
