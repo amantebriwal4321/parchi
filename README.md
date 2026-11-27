@@ -5,6 +5,7 @@
 Snap a prescription, chemist bill or medicine strip. Parchi reads it, finds the government Jan Aushadhi generic with the same salt and strength, shows what you save for the full course, reads the dose out in your language and points you to the nearest Kendra.
 
 **Live:** https://main.d2uyqjml2jo8ys.amplifyapp.com
+**Demo video (99 s):** [docs/parchi-demo.mp4](https://github.com/amantebriwal4321/parchi/raw/master/docs/parchi-demo.mp4)
 **Built for:** Techfest IIT Bombay × AWS, Campus to Cloud 2026 · Team Tebriwal Labs
 
 ![Parchi](docs/screenshot.png)

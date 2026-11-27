@@ -7,7 +7,7 @@
 | Project | Parchi: same medicine, Jan Aushadhi price |
 | Live prototype URL | https://main.d2uyqjml2jo8ys.amplifyapp.com |
 | Code repository | https://github.com/amantebriwal4321/parchi |
-| Demo video (under 3 min) | see the repo README |
+| Demo video (99 s) | https://github.com/amantebriwal4321/parchi/raw/master/docs/parchi-demo.mp4 |
 | Idea brief | docs/IDEA_BRIEF.md |
 | Build summary | docs/BUILD_SUMMARY.md |
 
